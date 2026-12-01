@@ -1,0 +1,387 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,microtype,placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\En}{\mathcal{E}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+
+\title[Recurrence criterion for vertically inhomogeneous planar walks]{An exact recurrence criterion for vertically inhomogeneous planar walks}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{60G50, 60J10, 05C81}
+\keywords{anisotropic random walk, recurrence criterion, layered conductances, Dirichlet energy, Fourier transform}
+
+\begin{document}
+
+\begin{abstract}
+Consider the nearest-neighbor random walk on $\mathbb{Z}^2$ whose probabilities of each vertical and each horizontal step at height $j \in \mathbb{Z}$ are $p_j$ and $1/2 - p_j$, respectively, where $0 < p_j \le 1/2$ for all $j$ and $p_r < 1/2$ for at least one row $r$. Set $B(n) = \sum_{|j| \le n} p_j^{-1}$. We prove that the walk is recurrent if and only if $\sum_{n = 1}^\infty (n B(n))^{-1/2} = \infty$. The proof combines horizontal Fourier transformation on killed vertical strips with a sharp one-dimensional variational capacity estimate, requiring no symmetry, monotonicity, ellipticity, or asymptotic regularity hypothesis on $(p_j)$. In particular, $p_j = \{2[1 + (1 + \log(1 + |j|))^2]\}^{-1}$ defines a recurrent walk for which $\sum_{n = 0}^\infty B(n)^{-1} < \infty$, answering Question~1 of Cs\'aki and F\"oldes (2024) and refuting the proposed converse of the Nash--Williams square-cutset condition. We also give an independent direct planar cutoff proof of recurrence for this logarithmic counterexample.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $C_m = (X_m, Y_m)$ be the nearest-neighbor Markov chain on $\Z^2$ started at the origin $o = (0, 0)$ whose transition probabilities from $(x, j)$ are $p_j$ to each vertical neighbor $(x, j \pm 1)$ and $1/2 - p_j$ to each horizontal neighbor $(x \pm 1, j)$. Throughout, we assume only
+\begin{equation}\label{eq:assump}
+0 < p_j \le \tfrac{1}{2} \quad (j \in \Z), \qquad p_r < \tfrac{1}{2} \text{ for at least one } r \in \Z.
+\end{equation}
+The chain is irreducible because vertical steps are possible everywhere and horizontal movement is possible on row $r$.
+
+Writing $B(n) = \sum_{|j| \le n} p_j^{-1}$, Cs\'aki and F\"oldes~\cite[Section~2, Theorem~2]{CF24} recall the sufficient Nash--Williams recurrence condition
+\begin{equation}\label{eq:old}
+\sum_{n = 0}^\infty \frac{1}{B(n)} = \infty,
+\end{equation}
+and state in~\cite[Theorem~3]{CF24} (attributed to Cs\'aki, F\"oldes, and R\'ev\'esz~\cite[Theorems~1.1--1.2, Conjecture~1.1]{CFR15}) that the walk is transient under the power-law expansion
+\begin{equation}\label{eq:oldtrans}
+B(n) = C n^{1 + \alpha} + O(n^{1 + \alpha - \delta}) \qquad (C > 0,\; \alpha > 0,\; 0 < \delta \le 1).
+\end{equation}
+Question~1 of~\cite{CF24} asks for a necessary and sufficient recurrence criterion and discusses the conjectured converse of~\eqref{eq:old}. Related results include Br\'emont's stratified-environment criterion~\cite[Theorem~2.4]{B17} under uniform ellipticity and moment hypotheses, Deuschel and Fukushima's quenched random-environment results~\cite[Theorem~1.3]{DF20} for independent identically distributed layered conductances, Heyde's Brownian-approximation theorems~\cite{H82,HWW82}, and the Nash--Williams cutset method~\cite{NW59}.
+
+Here we settle Question~1 of~\cite{CF24} in full generality without symmetry, monotonicity, ellipticity, or asymptotic hypotheses on $(p_j)$.
+
+\begin{theorem}[Exact recurrence criterion]\label{thm:main}
+Under~\eqref{eq:assump}, the walk $C_m = (X_m, Y_m)$ is recurrent if and only if
+\begin{equation}\label{eq:criterion}
+\sum_{n = 1}^\infty \frac{1}{\sqrt{n B(n)}} = \infty.
+\end{equation}
+Equivalently, $C_m$ is transient if and only if the series in~\eqref{eq:criterion} converges.
+\end{theorem}
+
+Because $B(n) \ge 4 n + 2$, we have $(n B(n))^{-1/2} \ge 2 / B(n)$, so Theorem~\ref{thm:main} immediately recovers the sufficient condition~\eqref{eq:old} and also implies transience under~\eqref{eq:oldtrans} without any error-term hypothesis. In contrast to the square-cutset threshold $\sum B(n)^{-1} = \infty$, the true recurrence boundary occurs at logarithmic exponent $\beta = 2$ rather than $\beta = 1$.
+
+\begin{corollary}[Counterexample to the conjectured converse]\label{cor:counter}
+Let
+\begin{equation}\label{eq:example}
+a_j = \bigl(1 + \log(1 + |j|)\bigr)^2, \qquad p_j = \frac{1}{2(1 + a_j)} \qquad (j \in \Z).
+\end{equation}
+Then $C_m$ is recurrent, even though $\sum_{n = 0}^\infty B(n)^{-1} < \infty$.
+\end{corollary}
+
+The geometric intuition explains why the square root $\sqrt{n B(n)}$ replaces $B(n)$ in the Nash--Williams test. When horizontal conductances grow like $a_j \asymp (\log |j|)^\beta$, a walker reaching height $H$ accumulates cumulative horizontal conductance $A(H) \asymp H (\log H)^\beta$, so its typical horizontal excursion scales like $\sqrt{H A(H)} \asymp H (\log H)^{\beta / 2}$ rather than $H$. Cutting across an optimal aspect-ratio rectangle of height $H$ and width $W \asymp \sqrt{H A(H)}$ balances vertical and horizontal Dirichlet energies, producing an annulus resistance proportional to $(H B(H))^{-1/2}$ instead of $B(H)^{-1}$.
+
+In the reversible network formulation, vertical edges carry conductance $1$, horizontal edges at row $j$ carry conductance $a_j = (2 p_j)^{-1} - 1 \in [0, \infty)$, and $A(n) = \sum_{|j| \le n} a_j$ satisfies $B(n) = 2 A(n) + 4 n + 2$. Table~\ref{tab:notation} collects the notation used throughout, and Figure~\ref{fig:geometry} depicts the layered conductance geometry, cumulative sojourn scale $B(n)$, and exact first-crossing scale $n(t)$.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of notation (all logarithms are natural unless a base is shown).}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{.26\textwidth}p{.68\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$C_m = (X_m, Y_m), o$ & Nearest-neighbor walk on $\Z^2$ started at $o = (0, 0)$ \\
+$p_j, a_j$ & Vertical step probability $p_j \in (0, 1/2]$ and horizontal conductance $a_j = (2p_j)^{-1} - 1$ \\
+$A(n), B(n)$ & Cumulative masses $A(n) = \sum_{|j| \le n} a_j$ and $B(n) = \sum_{|j| \le n} p_j^{-1} = 2 A(n) + 4 n + 2$ \\
+$\theta, t(\theta)$ & Horizontal Fourier variable $\theta \in [-\pi, \pi]$ and multiplier $t(\theta) = 2(1 - \cos\theta)$ \\
+$\En_t(f), q(t), q_N(t)$ & One-dimensional Dirichlet energy, full-line infimum, and $[-N, N]$-killed infimum \\
+$n(t), L_k$ & Characteristic length $\min\{n \ge 1 : t n A(n) \ge 1\}$ and dyadic scale $L_k = n(2^{-k})$ \\
+$\tau_N, G_N(o, o), G(o, o)$ & First exit time from $|Y| \le N$, killed Green function, and full Green function \\
+$P_N, D_N, L_N, H_N(t)$ & Killed kernel, degree operator $p_j^{-1}$, strip Laplacian $D_N(I - P_N)$, and fiber matrix \\
+$\En(F), \En^{\mathrm{h}}, \En^{\mathrm{v}}$ & Planar network energy and its horizontal and vertical parts \\
+$H_m, W_m, Q_m, \psi_m$ & Nested cutoff dimensions $H_m = 2^m$, $W_m = (m + 1)2^m$, box $Q_m$, and cutoff $\psi_m$ \\
+$\ell_n, h_j, S(N)$ & $\ell_n = 1 + \log(n + 1)$, $h_j = 1 + \lfloor \log_2(1 + |j|) \rfloor$, partial sum $\sum_{n = 1}^N (n B(n))^{-1/2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig1_anisotropic_walk_geometry_and_layers.pdf}
+\caption{Layer geometry and exact first crossings. (a) Vertical transition probabilities $p_j$ (unit vertical conductance) and horizontal probabilities $1/2 - p_j$ (conductance $a_j$). (b) Homogeneous, alternating, and logarithmic profiles. (c) Cumulative scales $B(n)$, with certified enclosure $704.706097 \le B(16) \le 704.706098$ for~\eqref{eq:example}. (d) Exact first crossings $L_k = n(2^{-k})$ ($L_{20} = 143$ for~\eqref{eq:example}).}
+\label{fig:geometry}
+\end{figure}
+
+\section{One-dimensional capacity estimate}\label{sec:capacity}
+
+For $t > 0$ and any finitely supported real sequence $f : \Z \to \R$, define the one-dimensional energy and effective conductance
+\[
+\En_t(f) = \sum_{j \in \Z} \bigl(f(j + 1) - f(j)\bigr)^2 + t \sum_{j \in \Z} a_j f(j)^2, \qquad
+q(t) = \inf_{\substack{f \text{ finitely supported} \\ f(0) = 1}} \En_t(f).
+\]
+Since every $a_j \ge 0$ and $a_r > 0$ for some $r \in \Z$, we have $n A(n) \to \infty$ as $n \to \infty$. Thus the characteristic length
+\[
+n(t) = \min\{n \ge 1 : t n A(n) \ge 1\}
+\]
+is finite for every $t > 0$, nonincreasing in $t$, and diverges to $\infty$ as $t \downarrow 0$.
+
+\begin{lemma}[Sharp two-sided capacity bound]\label{lem:capacity}
+Whenever $n = n(t) \ge 2$,
+\begin{equation}\label{eq:qbounds}
+\frac{1}{4 n} \le q(t) \le \frac{4}{n}.
+\end{equation}
+Moreover, $q(t) > 0$ for every $t > 0$, and $q$ is nondecreasing on $(0, \infty)$.
+\end{lemma}
+
+\begin{proof}
+For the upper bound, evaluate $\En_t$ on the linear tent $f(j) = (1 - |j| / n)_+$. Its gradient energy equals $2 n (1 / n)^2 = 2 / n$, and $f(j) = 0$ for $|j| \ge n$. Because $n \ge 2$ is minimal, $t(n - 1) A(n - 1) < 1$, whence
+\[
+q(t) \le \En_t(f) \le \frac{2}{n} + t A(n - 1) < \frac{2}{n} + \frac{1}{n - 1} \le \frac{4}{n}.
+\]
+Notice that only $A(n - 1)$ enters this estimate, so arbitrarily large jumps in $a_{\pm n}$ do not spoil it.
+
+For the lower bound, suppose $f$ is finitely supported with $f(0) = 1$ and $\En_t(f) < 1 / (4 n)$. By Cauchy--Schwarz along the segment between $0$ and any site $j$ with $|j| \le n$,
+\[
+|f(j) - 1| \le \sqrt{|j| \sum_{i \in \Z} \bigl(f(i + 1) - f(i)\bigr)^2} \le \sqrt{n \En_t(f)} < \tfrac{1}{2},
+\]
+so $f(j) > 1/2$ throughout $[-n, n]$. Consequently,
+\[
+\En_t(f) \ge t \sum_{|j| \le n} a_j f(j)^2 \ge \frac{1}{4} t A(n) \ge \frac{1}{4 n},
+\]
+a contradiction. Taking the infimum over admissible $f$ yields $q(t) \ge 1 / (4 n)$.
+
+For positivity at every $t > 0$, fix $r$ with $a_r > 0$ and put $d = |r|$, $v = t a_r > 0$. If $d = 0$, then $\En_t(f) \ge v$. If $d > 0$, retaining only the path from $0$ to $r$ and the potential at $r$ gives
+\[
+\En_t(f) \ge \frac{(1 - f(r))^2}{d} + v f(r)^2 \ge \frac{v}{1 + d v} > 0.
+\]
+Finally, $\En_t(f)$ is nondecreasing in $t$ for each $f$, so $q(t)$ is nondecreasing.
+\end{proof}
+
+\section{Exact Green function reduction and proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Assign conductance $1$ to every vertical edge of $\Z^2$ and conductance $a_j$ to every horizontal edge on row $j$. At vertex $(x, j)$, the total incident conductance is $c(x, j) = 2 + 2 a_j = p_j^{-1}$, so the conductance random walk coincides with $C_m$.
+
+For each integer $N \ge 0$, kill the walk at the strip exit time $\tau_N = \inf\{m \ge 0 : |Y_m| = N + 1\}$ and write $G_N(o, o) = \E_o \sum_{m < \tau_N} \mathbf{1}_{\{C_m = o\}}$. Let $P_N$ be the killed substochastic kernel on $\Z \times [-N, N]$, let $D_N$ denote multiplication by $p_j^{-1}$, and define the strip network Laplacian $L_N = D_N(I - P_N)$. Because $\min_{|j| \le N} p_j > 0$, the walk exits $[-N, N]$ with uniformly positive probability in at most $2 N + 1$ steps; combined with detailed balance, this implies that $\sum_{m = 0}^\infty P_N^m$ converges in operator norm on counting-measure $\ell^2(\Z \times [-N, N])$. Moreover, $L_N$ is bounded and strictly positive definite on $\ell^2$, bounded below by the vertical Dirichlet gap $\lambda_N = 2 - 2\cos(\pi / (2 N + 2)) > 0$, with inverse kernel satisfying
+\begin{equation}\label{eq:norm}
+L_N^{-1}(o, o) = \bigl((I - P_N)^{-1} D_N^{-1}\bigr)(o, o) = p_0 G_N(o, o).
+\end{equation}
+
+Horizontal Fourier transformation diagonalizes translation in $x$, yielding for each $\theta \in [-\pi, \pi]$ the $(2 N + 1) \times (2 N + 1)$ symmetric positive definite tridiagonal fiber matrix
+\[
+H_N(t) = \begin{pmatrix}
+2 + t a_{-N} & -1 & & 0 \\
+-1 & 2 + t a_{-N + 1} & \ddots & \\
+ & \ddots & \ddots & -1 \\
+0 & & -1 & 2 + t a_N
+\end{pmatrix}, \qquad t = t(\theta) = 2(1 - \cos\theta) = 4 \sin^2(\theta / 2)
+\]
+(or the scalar $2 + t a_0$ when $N = 0$). Writing
+\[
+q_N(t) = \min_{\substack{f(0) = 1 \\ f(j) = 0 \text{ for } |j| > N}} \En_t(f),
+\]
+the unique minimizer is $H_N(t)^{-1} e_0 / (e_0^{\mathsf{T}} H_N(t)^{-1} e_0)$ (where $e_0$ is the coordinate vector at row $0$), giving $(H_N(t)^{-1})_{0, 0} = q_N(t)^{-1}$. By Parseval's identity and~\eqref{eq:norm},
+\[
+p_0 G_N(o, o) = \frac{1}{2\pi} \int_{-\pi}^{\pi} \frac{\mathrm{d}\theta}{q_N(t(\theta))}.
+\]
+As $N \to \infty$, the minimization domains exhaust all finitely supported sequences, so $q_N(t) \downarrow q(t)$ pointwise, while $\tau_N \uparrow \infty$ pathwise (since $|Y_m| \le m$). Monotone convergence on both sides establishes the exact extended-real identity
+\begin{equation}\label{eq:green}
+p_0 G(o, o) = \frac{1}{2\pi} \int_{-\pi}^{\pi} \frac{\mathrm{d}\theta}{q(2(1 - \cos\theta))}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Because $C_m$ is irreducible, it is recurrent if and only if $G(o, o) = \infty$. By Lemma~\ref{lem:capacity}, $q(t(\theta))$ is bounded below by a positive constant on $[-\pi, \pi] \setminus (-\epsilon, \epsilon)$ for every $\epsilon > 0$. Choose $\epsilon \in (0, \pi)$ small enough that $n(t(\theta)) \ge 2$ for all $\theta \in (0, \epsilon)$. By symmetry in $\theta$ and~\eqref{eq:qbounds}, $G(o, o) = \infty$ if and only if $\int_0^\epsilon n(t(\theta))\,\mathrm{d}\theta = \infty$. Since
+\begin{equation}\label{eq:trig}
+\frac{4}{\pi^2}\theta^2 \le 2(1 - \cos\theta) \le \theta^2 \qquad (0 \le \theta \le \pi)
+\end{equation}
+and $n(t)$ is nonincreasing, rescaling $\theta$ shows that divergence of~\eqref{eq:green} is equivalent to $\int_0^\epsilon n(\theta^2)\,\mathrm{d}\theta = \infty$.
+
+For every integer $k \ge 1$, monotonicity of $k A(k)$ gives the exact equivalence $n(t) > k \iff t k A(k) < 1$. Applying Tonelli's theorem to $n(\theta^2) = 1 + \sum_{k = 1}^\infty \mathbf{1}_{\{n(\theta^2) > k\}}$ gives
+\begin{equation}\label{eq:tonelli}
+\int_0^\epsilon n(\theta^2)\,\mathrm{d}\theta = \epsilon + \sum_{k = 1}^\infty \min\!\left\{\epsilon,\; \frac{1}{\sqrt{k A(k)}}\right\},
+\end{equation}
+with the summand interpreted as $\epsilon$ for the finitely many $k$ with $A(k) = 0$. Since $k A(k) \to \infty$, the series in~\eqref{eq:tonelli} diverges if and only if $\sum_{k : A(k) > 0} (k A(k))^{-1/2} = \infty$.
+
+Finally, we pass from $A(n)$ to $B(n) = 2 A(n) + 4 n + 2$. Because $B(n) \ge 2 A(n)$, convergence of the $A$-series implies convergence of~\eqref{eq:criterion}. Conversely, assume $\sum_{n = 1}^\infty (n B(n))^{-1/2} < \infty$. By monotonicity of $B$, for every $n \ge 2$,
+\[
+\sum_{k = \lceil n / 2 \rceil}^n \frac{1}{\sqrt{k B(k)}} \ge \frac{n / 2}{\sqrt{n B(n)}} = \frac{1}{2}\sqrt{\frac{n}{B(n)}}.
+\]
+The left-hand side vanishes as $n \to \infty$, forcing $B(n) / n \to \infty$. Thus $B(n) \ge 8 n + 4$ for all sufficiently large $n$, giving $A(n) = (B(n) - 4 n - 2) / 2 \ge B(n) / 4$, so the $A$-series converges as well.
+\end{proof}
+
+\section{Logarithmic counterexample and independent planar proof}\label{sec:counter}
+
+\begin{proof}[Proof of Corollary~\ref{cor:counter}]
+Put $\ell_n = 1 + \log(n + 1)$. For $n \ge 2$, there are at least $n$ integers $j$ with $\lceil n / 2 \rceil \le |j| \le n$; since $(1 + n / 2)^2 \ge n + 1$, each satisfies $a_j \ge \ell_n^2 / 4$, while $a_j \le \ell_n^2$ for all $|j| \le n$. Because $B(n) = 2 A(n) + 4 n + 2 \le 2(2 n + 1)(1 + \ell_n^2)$, we obtain
+\begin{equation}\label{eq:examplebounds}
+\frac{n}{2}\ell_n^2 \le B(n) \le 12 n \ell_n^2 \qquad (n \ge 2).
+\end{equation}
+Hence $B(n)^{-1} \le 2 / (n \ell_n^2)$ is summable, whereas $(n B(n))^{-1/2} \ge (\sqrt{12}\, n \ell_n)^{-1}$ has a divergent sum by the integral test. Theorem~\ref{thm:main} therefore establishes recurrence.
+\end{proof}
+
+More generally, whenever $B(n) \asymp n (\log n)^\beta$, Theorem~\ref{thm:main} places the recurrence--transience transition sharply at $\beta = 2$ (recurrent for $\beta \le 2$, transient for $\beta > 2$), whereas~\eqref{eq:old} transitions at $\beta = 1$. The exact rational comparator $a_j = h_j^\beta$ with $h_j = 1 + \lfloor \log_2(1 + |j|) \rfloor$ has the same asymptotic order $B(n) \asymp n \ell_n^\beta$ and sharp transition at $\beta = 2$ (Figure~\ref{fig:series}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig2_exact_recurrence_series_phase_diagram.pdf}
+\caption{Sharp logarithmic threshold across $S(N) = \sum_{n = 1}^N (n B(n))^{-1/2}$ through $N = 65{,}536$. (a) Certified partial sums for homogeneous, logarithmic ($\ell_j^\beta$), and dyadic-layer ($h_j^\beta$) profiles. (b) Dyadic increments $S(N) - S(N / 2)$. Labels R (recurrent) and T (transient) are proved analytically by Theorem~\ref{thm:main}.}
+\label{fig:series}
+\end{figure}
+
+To verify Corollary~\ref{cor:counter} independently of the Fourier reduction~\eqref{eq:green}, we construct explicit finite-support planar cutoffs of vanishing Dirichlet energy
+\[
+\En(F) = \En^{\mathrm{h}}(F) + \En^{\mathrm{v}}(F) = \sum_{x, j \in \Z} a_j \bigl(F(x + 1, j) - F(x, j)\bigr)^2 + \sum_{x, j \in \Z} \bigl(F(x, j + 1) - F(x, j)\bigr)^2.
+\]
+For any finite set $K \ni o$, the minimum of $\En(F)$ over $F(o) = 1$, $\operatorname{supp}(F) \subseteq K$ equals $p_0^{-1} \Pp_o(\tau_{K^c} < T_o^+)$ (the effective conductance to $K^c$), so producing finitely supported $F_M$ with $F_M(o) = 1$ and $\En(F_M) \to 0$ proves recurrence directly.
+
+\begin{proposition}[Direct planar cutoff proof of Corollary~\ref{cor:counter}]\label{prop:planar}
+For $a_j = (1 + \log(1 + |j|))^2$, define nested rectangles $Q_m = [-W_m, W_m] \times [-H_m, H_m]$ with $H_m = 2^m$ and $W_m = (m + 1) 2^m$ ($m \ge 0$), and cutoffs
+\[
+\psi_m(x, j) = \max\!\left\{0,\; \min\!\left\{1,\; \frac{W_{m + 1} - |x|}{W_{m + 1} - W_m},\; \frac{H_{m + 1} - |j|}{H_{m + 1} - H_m}\right\}\right\}.
+\]
+Then $\En(\psi_m) \le 38(m + 2)$, the gradient supports of $(\psi_m)_{m \ge 0}$ are pairwise edge-disjoint, and $F_M = S_M^{-1} \sum_{m = 0}^M (m + 2)^{-1} \psi_m$ with $S_M = \sum_{m = 0}^M (m + 2)^{-1}$ satisfies $F_M(o) = 1$ and $\En(F_M) \le 38 / S_M \to 0$.
+\end{proposition}
+
+\begin{proof}
+Write $H = 2^m$. Then $\psi_m = 1$ on $Q_m$ and $\psi_m = 0$ on and outside $\partial Q_{m + 1}$, with $W_{m + 1} = 2(m + 2) H$, $W_{m + 1} - W_m = (m + 3) H$, and $H_{m + 1} - H_m = H$. Since $\log(1 + 2 H) \le (m + 2) \log 2 \le m + 2$, we have $A(H_{m + 1}) \le (4 H + 1)(m + 3)^2 \le 5 H (m + 3)^2$. Counting edges on which $\psi_m$ varies gives
+\begin{align*}
+\En^{\mathrm{h}}(\psi_m) &\le \frac{2 W_{m + 1}}{(W_{m + 1} - W_m)^2} A(H_{m + 1}) \le 20(m + 2), \\
+\En^{\mathrm{v}}(\psi_m) &\le \frac{2 H_{m + 1}(2 W_{m + 1} + 1)}{(H_{m + 1} - H_m)^2} \le 16(m + 2) + \frac{4}{H} \le 18(m + 2),
+\end{align*}
+yielding $\En(\psi_m) \le 38(m + 2)$. Because every edge on which $\psi_m$ changes lies strictly between $Q_m$ and $\partial Q_{m + 1}$ (where $\psi_k$ is identically $1$ for $k > m$ and identically $0$ for $k < m$), the gradient supports are pairwise disjoint. Therefore
+\[
+\En(F_M) = \frac{1}{S_M^2} \sum_{m = 0}^M \frac{\En(\psi_m)}{(m + 2)^2} \le \frac{38}{S_M} \longrightarrow 0. \qedhere
+\]
+\end{proof}
+
+\section{Exact finite verification and open scope}\label{sec:computations}
+
+For finitely supported conductances ($a_j = 0$ for $|j| > N$), eliminating vertices from the outside inward yields $q(t) = t a_0 + s_1^+ + s_1^-$, where $s_{N + 1}^\pm = 0$ and $s_j^\pm = (t a_{\pm j} + s_{j + 1}^\pm) / (1 + t a_{\pm j} + s_{j + 1}^\pm)$ for $j = N, \dots, 1$ (replacing $s_{N + 1}^\pm = 1$ yields the killed capacity $q_N(t)$). In particular, a single conducting row $a_r = b$ has exact capacity $q(t) = t b / (1 + |r| t b)$, and the homogeneous line $a_j \equiv a$ has $q(t) = \sqrt{t a(t a + 4)}$. Table~\ref{tab:exact} records exact rational evaluations at $t = 2/7$ together with certified partial sums $S(65{,}536)$ computed by outward integer-grid enclosures on $2^{-80} \Z$ (enclosure width below $10^{-12}$).
+
+\begin{table}[htbp]
+\centering
+\caption{Left: exact finite-support capacities at $t = 2/7$. Right: certified partial sums $S(65{,}536)$ (both enclosure endpoints round identically to 8 decimal places).}
+\label{tab:exact}
+\begin{tabular}{ccc}
+\toprule
+Array $(a_{-N}, \dots, a_N)$ & $q(2/7)$ & $n(2/7)$ \\
+\midrule
+$(1)$ & $2/7$ & $4$ \\
+$(0, 0, 3)$ & $6/13$ & $2$ \\
+$(5, 0, 0, 0, 0)$ & $10/27$ & $2$ \\
+$(1, 2, 0, 4, 3)$ & $28348/26781$ & $1$ \\
+$(0, 0, 0, 2, 0, 0, 0)$ & $4/7$ & $2$ \\
+\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{lll}
+\toprule
+Profile $a_j$ & $S(65{,}536)$ & Type \\
+\midrule
+$1$ & $4.00897508$ & recurrent \\
+$\ell_j$ & $2.40340395$ & recurrent \\
+$h_j^2$ & $1.13115011$ & recurrent boundary \\
+$\ell_j^2$ & $1.33421156$ & recurrent counterexample \\
+$\ell_j^3$ & $0.77771908$ & transient \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The standalone Python script \texttt{verify\_independent.py} archived in the public repository audits the analytic estimates in exact rational arithmetic (via Gaussian elimination over $\mathbb{Q}$, avoiding floating-point summation loss in $n(t)$): it verifies~\eqref{eq:qbounds} across $2{,}089$ adversarial sparse, one-sided, alternating, and extreme-scale environments (with $n(t)$ up to $501$ digits), checks $96$ dense matrix solves and $12$ two-dimensional killed cylinder Markov/network/Fourier identities (maximum discrepancy $3.6 \times 10^{-15}$), checks the Tonelli identity~\eqref{eq:tonelli} and~\eqref{eq:trig} across $300{,}001$ grid points, verifies~\eqref{eq:examplebounds} through $n = 300{,}000$ and the exact disjoint cutoff energies of Proposition~\ref{prop:planar} for $0 \le m \le 5$, and reproduces exact rational return probabilities on the simple lattice and comb. For the rational profiles $a_j = h_j^\beta$ ($\beta \in \{1, 2, 3\}$), Figure~\ref{fig:verification} displays exact integer-arithmetic return probabilities through time $m = 64$ alongside the horizontal excursion variance $V_n = \E_o[X_{\sigma_n}^2] = \sum_{|j| < n} (n - |j|) a_j$ at $\sigma_n = \inf\{m \ge 0 : |Y_m| = n\}$. Exact return-probability asymptotics for arbitrary profiles, drifted horizontal walks, and models with varying vertical conductances remain open.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig3_return_probability_and_sojourn_verification.pdf}
+\caption{Exact Markov and sojourn checks for $a_j = 1$ and $a_j = h_j^\beta$ ($\beta = 1, 2, 3$). (a,b) Exact vertical and planar return probabilities through $m = 64$. (c) Exact horizontal excursion variance $V_n = \sum_{|j| < n}(n - |j|) a_j$. (d) Exact crossing lengths $L_k = n(2^{-k})$.}
+\label{fig:verification}
+\end{figure}
+
+\FloatBarrier
+
+\section*{Acknowledgements and funding}
+
+This paper builds directly on the anisotropic planar walk framework and Question~1 of E.~Cs\'aki and A.~F\"oldes~\cite{CF24} and E.~Cs\'aki, A.~F\"oldes, and P.~R\'ev\'esz~\cite{CFR15}, alongside the stratified and layered conductance literature of J.~Br\'emont~\cite{B17}, J.-D.~Deuschel and R.~Fukushima~\cite{DF20}, C.~C.~Heyde and coauthors~\cite{H82,HWW82}, and C.~St.~J.~A.~Nash-Williams~\cite{NW59}. While the sufficient condition~\eqref{eq:old}, power-law transience~\eqref{eq:oldtrans}, and standard Dirichlet/Fourier methods are prior work, the exact arbitrary-sequence recurrence criterion (Theorem~\ref{thm:main}), the sharp two-sided one-dimensional capacity bound (Lemma~\ref{lem:capacity}), the logarithmic counterexample to the proposed converse (Corollary~\ref{cor:counter}), and the independent planar cutoff proof (Proposition~\ref{prop:planar}) are new contributions of this work. Research, literature verification, and computational checks were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/anisotropic-walk-recurrence-criterion}
+archive the LaTeX source, vector figures, and standalone exact-rational Python verification script (\texttt{verify\_independent.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper builds on the prior work of the human mathematicians cited in the references (including~\cite{CF24,CFR15,B17}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 9 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.2), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 2.5 and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample construction on small and boundary cases (including one-sided jump profiles, negative controls rejecting $n(t) = 1$ upper bounds and $A(n)$-vs-$A(n - 1)$ strengthenings, and the exact planar cutoff construction), exact rational Python verification scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate shortcuts (such as replacing $A(n - 1)$ by $A(n)$ in Lemma~\ref{lem:capacity}, relying on floating-point summation in the crossing helper, or invoking unproved full-plane Fourier transforms) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published journal articles~\cite{CF24,B17,DF20} and~\cite{NW59,H82,HWW82} and preprint~\cite{CFR15}), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts combining exact rational Gaussian elimination over $\mathbb{Q}$, integer-arithmetic Markov evolution, and dense floating-point cross-checks (tolerance $2 \times 10^{-12}$) across 2089 exact rational capacity environments, 96 dense matrix solves, 12 killed-cylinder Fourier comparisons, 300001 trigonometric grid points, exact return checks through $m \le 64$, and logarithmic profile checks through $n \le 300000$ (with partial sums certified through $N \le 65536$), re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, notation table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+
+\bibitem{CF24}
+E.~Cs\'aki and A.~F\"oldes,
+\emph{Some open questions about the anisotropic random walks},
+Entropy \textbf{26} (2024), 1082,
+\href{https://doi.org/10.3390/e26121082}{doi:10.3390/e26121082}.
+
+\bibitem{CFR15}
+E.~Cs\'aki, A.~F\"oldes, and P.~R\'ev\'esz,
+\emph{Some results and problems for anisotropic random walks on the plane},
+arXiv:1501.02966, 2015,
+\url{https://arxiv.org/abs/1501.02966}.
+
+\bibitem{B17}
+J.~Br\'emont,
+\emph{Markov chains in a stratified environment},
+ALEA Lat. Am. J. Probab. Math. Stat. \textbf{14} (2017), 751--798,
+\href{https://doi.org/10.30757/ALEA.v14-36}{doi:10.30757/ALEA.v14-36}.
+
+\bibitem{NW59}
+C.~St.~J.~A.~Nash-Williams,
+\emph{Random walks and electric currents in networks},
+Proc. Cambridge Philos. Soc. \textbf{55} (1959), 181--194,
+\href{https://doi.org/10.1017/S0305004100033879}{doi:10.1017/S0305004100033879}.
+
+\bibitem{DF20}
+J.-D.~Deuschel and R.~Fukushima,
+\emph{Quenched tail estimate for the random walk in random scenery and in random layered conductance II},
+Electron. J. Probab. \textbf{25} (2020), paper no.~75, 1--28,
+\href{https://doi.org/10.1214/20-EJP478}{doi:10.1214/20-EJP478}.
+
+\bibitem{H82}
+C.~C.~Heyde,
+\emph{On the asymptotic behavior of random walks on an anisotropic lattice},
+J. Stat. Phys. \textbf{27} (1982), 721--730,
+\href{https://doi.org/10.1007/BF01013444}{doi:10.1007/BF01013444}.
+
+\bibitem{HWW82}
+C.~C.~Heyde, M.~Westcott, and E.~R.~Williams,
+\emph{The asymptotic behavior of a random walk on a dual-medium lattice},
+J. Stat. Phys. \textbf{28} (1982), 375--380,
+\href{https://doi.org/10.1007/BF01012611}{doi:10.1007/BF01012611}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit \texttt{44fc2652c52c},
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain},
+Zenodo, \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit \texttt{adfee1819ee9},
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
